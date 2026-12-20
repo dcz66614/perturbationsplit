@@ -1,0 +1,455 @@
+{
+  "$defs": {
+    "aggregate_metrics": {
+      "additionalProperties": false,
+      "description": "Run-level aggregates (BOOK 9.4). Includes the BOOK 10.3 keys raw_expression_r2, signal_f1, background_fpr, ood_additive_pearson_r. Aggregation method across cells (macro vs pooled) is ADR-pending; uncomputed aggregates must be UNDEFINED, never 0.",
+      "properties": {
+        "background_fpr": {
+          "$ref": "#/$defs/metric"
+        },
+        "background_leakage_ratio": {
+          "$ref": "#/$defs/metric"
+        },
+        "delta_rmse": {
+          "$ref": "#/$defs/metric"
+        },
+        "ood_additive_pearson_r": {
+          "$ref": "#/$defs/metric"
+        },
+        "raw_expression_r2": {
+          "$ref": "#/$defs/metric"
+        },
+        "sign_accuracy": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_f1": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_precision": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_recall": {
+          "$ref": "#/$defs/metric"
+        }
+      },
+      "required": [
+        "raw_expression_r2",
+        "signal_precision",
+        "signal_recall",
+        "signal_f1",
+        "background_fpr",
+        "background_leakage_ratio",
+        "delta_rmse",
+        "sign_accuracy",
+        "ood_additive_pearson_r"
+      ],
+      "type": "object"
+    },
+    "cell": {
+      "additionalProperties": false,
+      "properties": {
+        "condition_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "metrics": {
+          "$ref": "#/$defs/cell_metrics"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        }
+      },
+      "required": [
+        "context_id",
+        "condition_id",
+        "status",
+        "metrics"
+      ],
+      "type": "object"
+    },
+    "cell_metrics": {
+      "additionalProperties": false,
+      "description": "Per-cell metrics (BOOK 7.4). ood_pearson_r is present only for additive held-out combination cells (BOOK 7.2/7.4); interaction-challenge cells carry INTERACTION_UNIDENTIFIABLE at cell or metric level instead of a fabricated score.",
+      "properties": {
+        "background_fpr": {
+          "$ref": "#/$defs/metric"
+        },
+        "background_leakage_ratio": {
+          "$ref": "#/$defs/metric"
+        },
+        "delta_rmse": {
+          "$ref": "#/$defs/metric"
+        },
+        "ood_pearson_r": {
+          "$ref": "#/$defs/metric"
+        },
+        "raw_expression_r2": {
+          "$ref": "#/$defs/metric"
+        },
+        "sign_accuracy": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_f1": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_precision": {
+          "$ref": "#/$defs/metric"
+        },
+        "signal_recall": {
+          "$ref": "#/$defs/metric"
+        }
+      },
+      "required": [
+        "signal_precision",
+        "signal_recall",
+        "signal_f1",
+        "background_fpr",
+        "background_leakage_ratio",
+        "delta_rmse",
+        "sign_accuracy",
+        "raw_expression_r2"
+      ],
+      "type": "object"
+    },
+    "metric": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "OK"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "UNDEFINED",
+                  "INTERACTION_UNIDENTIFIABLE",
+                  "INVALID_INPUT"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "const": null
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "status"
+      ],
+      "type": "object"
+    },
+    "ood_defined_counts": {
+      "additionalProperties": false,
+      "description": "ADR-5/ADR-23: how many additive combinations have a defined OOD Pearson r (n_defined) out of all additive combinations (n_total). INTERACTION_UNIDENTIFIABLE combinations are not counted in n_total.",
+      "properties": {
+        "n_defined": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_total": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_defined",
+        "n_total"
+      ],
+      "type": "object"
+    },
+    "split_summary": {
+      "additionalProperties": false,
+      "description": "ADR-19 split counts emitted by core.audit.evaluate_run (n_targets, n_train_conditions, n_eval_targets, n_ood_additive, n_ood_interaction).",
+      "properties": {
+        "n_eval_targets": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_ood_additive": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_ood_interaction": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_targets": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "n_train_conditions": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n_eval_targets",
+        "n_ood_additive",
+        "n_ood_interaction",
+        "n_targets",
+        "n_train_conditions"
+      ],
+      "type": "object"
+    },
+    "status": {
+      "description": "OK: evaluated with finite values. UNDEFINED: not defined for this input, never PASS (BOOK 7.4). INTERACTION_UNIDENTIFIABLE: interaction cannot be inferred from training information, not an ordinary OOD failure (BOOK 7.2). INVALID_INPUT: prediction input failed validation (BOOK 9.3).",
+      "enum": [
+        "OK",
+        "UNDEFINED",
+        "INTERACTION_UNIDENTIFIABLE",
+        "INVALID_INPUT"
+      ]
+    },
+    "thresholds": {
+      "additionalProperties": false,
+      "description": "Thresholds frozen for this evaluation (BOOK 7.4, 8). Duplicated from perturbation_split_v1.schema.json thresholds so each schema file is self-contained.",
+      "properties": {
+        "background_fpr_max": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "baseline_only_f1_max": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "baseline_only_r2_min": {
+          "maximum": 1,
+          "type": "number"
+        },
+        "blr_epsilon": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_f1": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_fpr": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_rmse_max": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "near_oracle_f1_min": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "ood_min_genes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ood_pearson_r_min": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "tau_pred": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "tau_pred",
+        "blr_epsilon",
+        "ood_min_genes",
+        "exact_oracle_rmse_max",
+        "exact_oracle_f1",
+        "exact_oracle_fpr",
+        "near_oracle_f1_min",
+        "background_fpr_max",
+        "ood_pearson_r_min",
+        "baseline_only_r2_min",
+        "baseline_only_f1_max"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:perturbationsplit:schema:perturbationsplit_report_v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "INVALID_INPUT"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "description": "Rejected inputs must explain the rejection (BOOK 9.3 fail-closed).",
+        "properties": {
+          "warnings": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "OK"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "description": "An OK report must contain at least one evaluated cell.",
+        "properties": {
+          "metrics_by_context_condition": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "description": "Evaluation report contract frozen at S0/T002 from PROJECT_BOOK.md section 9.4 (schema_version, run_id, seed, model_label, input_sha256, thresholds, split_summary, metrics_by_context_condition, aggregate_metrics, failure_flags, warnings, limitations, plus explicit UNDEFINED / INTERACTION_UNIDENTIFIABLE / INVALID_INPUT status expression). S0 encodings: every metric is a {value, status} object (value is a finite number iff status is OK, else null) so UNDEFINED can never be read as 0 or PASS (BOOK 7.4); the BOOK 10.3 fragment with bare numbers is explicitly illustrative. input_sha256 is the SHA-256 of the predictions.csv bytes (hashed scope is S0-provisional, ADR-pending).",
+  "properties": {
+    "aggregate_metrics": {
+      "$ref": "#/$defs/aggregate_metrics"
+    },
+    "aggregate_metrics_macro": {
+      "$ref": "#/$defs/aggregate_metrics",
+      "description": "ADR-5/ADR-23 macro (per-cell mean) aggregates, secondary basis alongside the pooled aggregate_metrics. Optional for pre-amendment reports."
+    },
+    "failure_flags": {
+      "description": "Failure flags (BOOK 5 FR-08, 8, 10.3). Trigger thresholds: BACKGROUND_LEAKAGE at FPR > 0.05 (BOOK 8); SIGN_FLIP / OOD_FAIL triggers are ADR-pending.",
+      "items": {
+        "enum": [
+          "BACKGROUND_DOMINATED",
+          "PERTURBATION_SIGNAL_MISSED",
+          "BACKGROUND_LEAKAGE",
+          "SIGN_FLIP",
+          "OOD_FAIL"
+        ]
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "input_sha256": {
+      "description": "Lowercase hex SHA-256 of the evaluated predictions input (S0: predictions.csv bytes).",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "limitations": {
+      "description": "At least one limitation is mandatory (BOOK 9.4, 13: synthetic-only scope).",
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "metrics_by_context_condition": {
+      "items": {
+        "$ref": "#/$defs/cell"
+      },
+      "type": "array"
+    },
+    "model_label": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "ood_defined_counts": {
+      "$ref": "#/$defs/ood_defined_counts"
+    },
+    "run_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "perturbationsplit.report/v1"
+    },
+    "seed": {
+      "maximum": 340282366920938463463374607431768211455,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "split_summary": {
+      "$ref": "#/$defs/split_summary"
+    },
+    "status": {
+      "$ref": "#/$defs/status"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/thresholds"
+    },
+    "warnings": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "seed",
+    "model_label",
+    "input_sha256",
+    "status",
+    "thresholds",
+    "split_summary",
+    "metrics_by_context_condition",
+    "aggregate_metrics",
+    "failure_flags",
+    "warnings",
+    "limitations"
+  ],
+  "title": "perturbationsplit.report/v1 evaluation report",
+  "type": "object"
+}

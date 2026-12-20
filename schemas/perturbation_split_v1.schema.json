@@ -1,0 +1,388 @@
+{
+  "$defs": {
+    "condition": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "CONTROL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "components": {
+                "maxItems": 0
+              },
+              "condition_id": {
+                "const": "CTRL"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "COMBINATION"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "components": {
+                "minItems": 2
+              }
+            },
+            "required": [
+              "components"
+            ]
+          }
+        }
+      ],
+      "description": "S0-provisional catalog entry shape (BOOK 9.2 names the catalog; 9.3 gives CTRL / PERT_A / PERT_A+PERT_B examples). ADR-pending.",
+      "properties": {
+        "components": {
+          "default": [],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "condition_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "CONTROL",
+            "SINGLE",
+            "COMBINATION"
+          ]
+        }
+      },
+      "required": [
+        "condition_id",
+        "kind"
+      ],
+      "type": "object"
+    },
+    "generator_config": {
+      "additionalProperties": true,
+      "description": "Generator parameters (BOOK 7.1 symbols). Required keys are BOOK-anchored; dimension/scale keys are S0-provisional defaults from core/types.py and additional keys are allowed until T003 freezes preset parameters by ADR.",
+      "properties": {
+        "background_scale": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "confounding_strength": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "context_effect_scale": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "effect_magnitude": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "expression_scale": {
+          "const": "synthetic_log_expression"
+        },
+        "interaction_sparsity": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "n_background_factors": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_cells_per_context_condition": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_contexts": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_genes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "n_single_perturbations": {
+          "minimum": 2,
+          "type": "integer"
+        },
+        "noise_scale": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "preset": {
+          "description": "Fixed scenarios, BOOK 7.5.",
+          "enum": [
+            "sparse_signal",
+            "background_dominant",
+            "context_confounded",
+            "additive_ood",
+            "interaction_ood",
+            "sign_flip"
+          ]
+        },
+        "seed": {
+          "maximum": 340282366920938463463374607431768211455,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "signal_sparsity": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "type": "number"
+        },
+        "tau_pred": {
+          "description": "Predicted-support threshold, default 0.25, frozen per run (BOOK 7.4).",
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "preset",
+        "seed",
+        "expression_scale",
+        "tau_pred"
+      ],
+      "type": "object"
+    },
+    "split_definition": {
+      "additionalProperties": false,
+      "description": "S0-provisional shape for the BOOK 9.2 split_definition field. ADR-pending; T006 owns semantics.",
+      "properties": {
+        "eval_condition_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/target"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "train_condition_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "targets"
+      ],
+      "type": "object"
+    },
+    "target": {
+      "additionalProperties": false,
+      "description": "One prediction_targets.csv row (BOOK 9.2: context_id,condition_id,split). Split values are S0-provisional; T006 owns final semantics.",
+      "properties": {
+        "condition_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "context_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "TRAIN",
+            "EVAL",
+            "OOD_ADDITIVE",
+            "OOD_INTERACTION"
+          ]
+        }
+      },
+      "required": [
+        "context_id",
+        "condition_id",
+        "split"
+      ],
+      "type": "object"
+    },
+    "thresholds": {
+      "additionalProperties": false,
+      "description": "Frozen run thresholds (BOOK 7.4 tau_pred / BLR epsilon / OOD min genes; BOOK 8 acceptance gates). Values are frozen per run in the manifest; schema checks ranges only.",
+      "properties": {
+        "background_fpr_max": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "baseline_only_f1_max": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "baseline_only_r2_min": {
+          "maximum": 1,
+          "type": "number"
+        },
+        "blr_epsilon": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_f1": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_fpr": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "exact_oracle_rmse_max": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "near_oracle_f1_min": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "ood_min_genes": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "ood_pearson_r_min": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "number"
+        },
+        "tau_pred": {
+          "exclusiveMinimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "tau_pred",
+        "blr_epsilon",
+        "ood_min_genes",
+        "exact_oracle_rmse_max",
+        "exact_oracle_f1",
+        "exact_oracle_fpr",
+        "near_oracle_f1_min",
+        "background_fpr_max",
+        "ood_pearson_r_min",
+        "baseline_only_r2_min",
+        "baseline_only_f1_max"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "urn:perturbationsplit:schema:perturbation_split_v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Run manifest contract frozen at S0/T002 from PROJECT_BOOK.md section 9.2 (core fields: schema_version, run_id, seed, expression_scale, generator_config, gene_ids, context_ids, condition_catalog, split_definition, thresholds). Nested shapes the BOOK does not enumerate (condition fields, split values, split_definition structure, generator_config dimensions) are S0-provisional and ADR-pending; T003/T006 freeze them.",
+  "properties": {
+    "condition_catalog": {
+      "contains": {
+        "properties": {
+          "condition_id": {
+            "const": "CTRL"
+          }
+        },
+        "required": [
+          "condition_id"
+        ],
+        "type": "object"
+      },
+      "description": "Must contain CTRL (BOOK 9.3: every context carries a CTRL prediction).",
+      "items": {
+        "$ref": "#/$defs/condition"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "context_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "expression_scale": {
+      "const": "synthetic_log_expression",
+      "description": "Single frozen scale (BOOK 7.1, 7.3; IMPLEMENTATION_PLAN 0.1.4). Raw counts are rejected."
+    },
+    "gene_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "generator_config": {
+      "$ref": "#/$defs/generator_config"
+    },
+    "learnable_interaction": {
+      "description": "ADR-13: whether held-out interaction combinations are learnable from training structure. False for every current preset (T014/F13 persistence).",
+      "type": "boolean"
+    },
+    "run_id": {
+      "description": "Run identifier (BOOK 9.1 runs/<run_id>/). No pattern is BOOK-frozen.",
+      "minLength": 1,
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "perturbation_split/v1"
+    },
+    "seed": {
+      "description": "Run seed; numpy SeedSequence domain 0 <= seed < 2**128 (BOOK 11.1).",
+      "maximum": 340282366920938463463374607431768211455,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "split_definition": {
+      "$ref": "#/$defs/split_definition"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/thresholds"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_id",
+    "seed",
+    "expression_scale",
+    "generator_config",
+    "gene_ids",
+    "context_ids",
+    "condition_catalog",
+    "split_definition",
+    "thresholds",
+    "learnable_interaction"
+  ],
+  "title": "perturbation_split/v1 run manifest",
+  "type": "object"
+}

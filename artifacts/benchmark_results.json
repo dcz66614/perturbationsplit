@@ -1,0 +1,341 @@
+{
+  "budget_checks": [
+    {
+      "budget_s": 5.0,
+      "detail": "worst preset background_dominant; each of 6 presets must be < budget",
+      "headroom_x": 529.6078317547855,
+      "name": "generate_single_preset",
+      "observed_median_s": 0.009440948000019489,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "worst baseline near_oracle on background_dominant; each of 7 baselines must be < budget",
+      "headroom_x": 427.0330724248115,
+      "name": "evaluate_run_single",
+      "observed_median_s": 0.004683478000060859,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "build_report_dict + serialize_report_dict (background_dominant/baseline_only)",
+      "headroom_x": 28.04914743569451,
+      "name": "report_build_serialize",
+      "observed_median_s": 0.0713034149998748,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "render_html_report on the same report dict",
+      "headroom_x": 4149.343160031327,
+      "name": "html_render",
+      "observed_median_s": 0.00048200399987763376,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "write_run + read_run round-trip",
+      "headroom_x": 184.76185813091192,
+      "name": "io_roundtrip_run",
+      "observed_median_s": 0.010824745000036273,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "write_predictions_csv + read_predictions_csv round-trip",
+      "headroom_x": 61.041638943587806,
+      "name": "io_roundtrip_csv",
+      "observed_median_s": 0.03276452000000063,
+      "passed": true
+    },
+    {
+      "budget_s": 2.0,
+      "detail": "validate_split on background_dominant",
+      "headroom_x": 1497.4386311911278,
+      "name": "validate_split",
+      "observed_median_s": 0.0013356140000269079,
+      "passed": true
+    },
+    {
+      "budget_s": 60.0,
+      "detail": "6 generates + 42 baseline constructions + 42 evaluate_run calls",
+      "headroom_x": 199.1076988476225,
+      "name": "full_grid_6x7",
+      "observed_median_s": 0.3013444499999878,
+      "passed": true
+    }
+  ],
+  "budget_rationale": "BOOK \u00a711 fixes a CPU-only, local-first stack with no numeric latency budgets; these are the T012 brief's interactivity budgets (generate <5s, evaluate/report/HTML/IO <2s, full 6x7 grid <60s), enforced fail-closed.",
+  "budgets": {
+    "evaluate_run_single_s": 2.0,
+    "full_grid_6x7_s": 60.0,
+    "generate_single_preset_s": 5.0,
+    "html_render_s": 2.0,
+    "io_roundtrip_s": 2.0,
+    "report_build_serialize_s": 2.0,
+    "validate_split_s": 2.0
+  },
+  "budgets_met": true,
+  "machine": {
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "numpy_version": "2.5.5",
+    "platform": "Linux-7.0.0-58-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3",
+    "scipy_version": "1.18.1"
+  },
+  "measurements": {
+    "csv_roundtrip": {
+      "max_s": 0.03491983499998241,
+      "median_s": 0.03276452000000063,
+      "min_s": 0.02143520799995713,
+      "repeats": 3,
+      "times_s": [
+        0.03491983499998241,
+        0.02143520799995713,
+        0.03276452000000063
+      ]
+    },
+    "evaluate_by_baseline": {
+      "additive_composer": {
+        "max_s": 0.002448684000000867,
+        "median_s": 0.0022973579998506466,
+        "min_s": 0.002241944000161311,
+        "repeats": 3,
+        "times_s": [
+          0.002448684000000867,
+          0.0022973579998506466,
+          0.002241944000161311
+        ]
+      },
+      "background_leaky": {
+        "max_s": 0.0023142430000007153,
+        "median_s": 0.0022226159999263473,
+        "min_s": 0.002217248000079053,
+        "repeats": 3,
+        "times_s": [
+          0.0023142430000007153,
+          0.0022226159999263473,
+          0.002217248000079053
+        ]
+      },
+      "baseline_only": {
+        "max_s": 0.0036096769999858225,
+        "median_s": 0.003409947000136526,
+        "min_s": 0.0033926009998594964,
+        "repeats": 3,
+        "times_s": [
+          0.003409947000136526,
+          0.0033926009998594964,
+          0.0036096769999858225
+        ]
+      },
+      "context_blind": {
+        "max_s": 0.004800765000027241,
+        "median_s": 0.002693511999950715,
+        "min_s": 0.0022205120001217438,
+        "repeats": 3,
+        "times_s": [
+          0.0022205120001217438,
+          0.004800765000027241,
+          0.002693511999950715
+        ]
+      },
+      "exact_oracle": {
+        "max_s": 0.005496599000025526,
+        "median_s": 0.0045332029999372025,
+        "min_s": 0.004046573000096032,
+        "repeats": 3,
+        "times_s": [
+          0.005496599000025526,
+          0.004046573000096032,
+          0.0045332029999372025
+        ]
+      },
+      "near_oracle": {
+        "max_s": 0.03845059300010689,
+        "median_s": 0.004683478000060859,
+        "min_s": 0.0039249809999546414,
+        "repeats": 3,
+        "times_s": [
+          0.004683478000060859,
+          0.03845059300010689,
+          0.0039249809999546414
+        ]
+      },
+      "sign_flipped": {
+        "max_s": 0.0022994099999777973,
+        "median_s": 0.002247333000013896,
+        "min_s": 0.002240903000028993,
+        "repeats": 3,
+        "times_s": [
+          0.0022994099999777973,
+          0.002247333000013896,
+          0.002240903000028993
+        ]
+      }
+    },
+    "evaluate_preset": "background_dominant",
+    "full_grid_6x7": {
+      "max_s": 0.36737596299985853,
+      "median_s": 0.3013444499999878,
+      "min_s": 0.2610626380001122,
+      "repeats": 3,
+      "times_s": [
+        0.2610626380001122,
+        0.3013444499999878,
+        0.36737596299985853
+      ]
+    },
+    "generate_by_preset": {
+      "additive_ood": {
+        "max_s": 0.00671028000010665,
+        "median_s": 0.006581225999980234,
+        "min_s": 0.006288416999950641,
+        "repeats": 3,
+        "times_s": [
+          0.006288416999950641,
+          0.00671028000010665,
+          0.006581225999980234
+        ]
+      },
+      "background_dominant": {
+        "max_s": 0.035749159000033615,
+        "median_s": 0.009440948000019489,
+        "min_s": 0.00667633900002329,
+        "repeats": 3,
+        "times_s": [
+          0.009440948000019489,
+          0.035749159000033615,
+          0.00667633900002329
+        ]
+      },
+      "context_confounded": {
+        "max_s": 0.006645992999892769,
+        "median_s": 0.00656492200005232,
+        "min_s": 0.006373644999939643,
+        "repeats": 3,
+        "times_s": [
+          0.006373644999939643,
+          0.00656492200005232,
+          0.006645992999892769
+        ]
+      },
+      "interaction_ood": {
+        "max_s": 0.04916421000007176,
+        "median_s": 0.006609900000057678,
+        "min_s": 0.006546404000118855,
+        "repeats": 3,
+        "times_s": [
+          0.006609900000057678,
+          0.04916421000007176,
+          0.006546404000118855
+        ]
+      },
+      "sign_flip": {
+        "max_s": 0.009947487999852456,
+        "median_s": 0.006114536000040971,
+        "min_s": 0.0060100999999121996,
+        "repeats": 3,
+        "times_s": [
+          0.006114536000040971,
+          0.0060100999999121996,
+          0.009947487999852456
+        ]
+      },
+      "sparse_signal": {
+        "max_s": 0.019164329999966867,
+        "median_s": 0.008871462999877622,
+        "min_s": 0.00810230899992348,
+        "repeats": 3,
+        "times_s": [
+          0.019164329999966867,
+          0.00810230899992348,
+          0.008871462999877622
+        ]
+      }
+    },
+    "html_render": {
+      "max_s": 0.0006367060000229685,
+      "median_s": 0.00048200399987763376,
+      "min_s": 0.00045262899993758765,
+      "repeats": 3,
+      "times_s": [
+        0.0006367060000229685,
+        0.00048200399987763376,
+        0.00045262899993758765
+      ]
+    },
+    "report_build_serialize": {
+      "max_s": 0.07653798100000131,
+      "median_s": 0.0713034149998748,
+      "min_s": 0.05094204899978649,
+      "repeats": 3,
+      "times_s": [
+        0.05094204899978649,
+        0.07653798100000131,
+        0.0713034149998748
+      ]
+    },
+    "run_roundtrip": {
+      "max_s": 0.01485250900009305,
+      "median_s": 0.010824745000036273,
+      "min_s": 0.010415961000035168,
+      "repeats": 3,
+      "times_s": [
+        0.01485250900009305,
+        0.010415961000035168,
+        0.010824745000036273
+      ]
+    },
+    "scale_probe": {
+      "evaluate_baseline_only": {
+        "max_s": 0.066866957000002,
+        "median_s": 0.010144653999986986,
+        "min_s": 0.007327976999931707,
+        "repeats": 3,
+        "times_s": [
+          0.010144653999986986,
+          0.066866957000002,
+          0.007327976999931707
+        ]
+      },
+      "generate": {
+        "max_s": 0.39690638899992337,
+        "median_s": 0.21650071399994886,
+        "min_s": 0.19571823499995844,
+        "repeats": 3,
+        "times_s": [
+          0.21650071399994886,
+          0.39690638899992337,
+          0.19571823499995844
+        ]
+      },
+      "n_genes": 2000,
+      "note": "Informational: no budget is defined at n_genes=2000; ADR-9 default is n_genes=200.",
+      "override": "preset_config(..., n_genes=2000)",
+      "preset": "background_dominant",
+      "supported": true,
+      "x_train_shape": [
+        600,
+        2000
+      ]
+    },
+    "validate_split": {
+      "max_s": 0.010992316000056235,
+      "median_s": 0.0013356140000269079,
+      "min_s": 0.0011284939998859045,
+      "repeats": 3,
+      "times_s": [
+        0.010992316000056235,
+        0.0013356140000269079,
+        0.0011284939998859045
+      ]
+    }
+  },
+  "per_item_budgets_ok": true,
+  "repeats": 3,
+  "seed": 20261129,
+  "task": "P058-T012 performance benchmark",
+  "timing_method": "median of perf_counter timings"
+}

@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perturbationsplit"
+version = "1.0.0rc1"
+description = "Synthetic perturbation-signal audit bench: separates background expression fit from true perturbation-effect recovery (synthetic data only)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "PerturbationSplit contributors" }]
+# Direct dependencies frozen at T001 (IMPLEMENTATION_PLAN.md section 1 / task contract).
+# Exact patch versions are locked in requirements-lock.txt; do not upgrade majors without ADR.
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scipy==1.18.1",
+    "streamlit==1.68.0",
+    "plotly==7.2.0",
+    # Runtime since T008: report/json_report.py validates reports
+    # against the locked schema in production code (fail-closed).
+    # Already pinned in requirements-lock.txt (ADR-1).
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "jsonschema==4.26.0",
+]
+
+[project.scripts]
+perturbationsplit = "perturbationsplit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+tmp/
+runs/
+reports/*.log
+dist/
+build/
+.DS_Store
+# Release freeze (T016): release/PERTURBATIONSPLIT_RC1.zip, MANIFEST.json,
+# RELEASE_NOTES.md and FREEZE_RECORD_RC1.md are intentionally tracked so a
+# fresh clone can verify the freeze. Only build scratch files are ignored.
+release/*.tmp
+release/*.part

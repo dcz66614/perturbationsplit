@@ -1,0 +1,136 @@
+{
+  "schema_version": "perturbation_split/v1",
+  "run_id": "demo-background",
+  "seed": 20261129,
+  "expression_scale": "synthetic_log_expression",
+  "learnable_interaction": false,
+  "generator_config": {
+    "preset": "background_dominant",
+    "seed": 20261129,
+    "expression_scale": "synthetic_log_expression",
+    "tau_pred": 0.25,
+    "n_genes": 8,
+    "n_contexts": 2,
+    "n_single_perturbations": 2,
+    "n_cells_per_context_condition": 50,
+    "n_background_factors": 4,
+    "signal_sparsity": 0.375,
+    "effect_magnitude": 1.0,
+    "background_scale": 2.0,
+    "context_effect_scale": 0.4,
+    "noise_scale": 0.3,
+    "interaction_sparsity": 0.0,
+    "confounding_strength": 0.0
+  },
+  "gene_ids": [
+    "G0001",
+    "G0002",
+    "G0003",
+    "G0004",
+    "G0005",
+    "G0006",
+    "G0007",
+    "G0008"
+  ],
+  "context_ids": [
+    "CTX_A",
+    "CTX_B"
+  ],
+  "condition_catalog": [
+    {
+      "condition_id": "CTRL",
+      "kind": "CONTROL",
+      "components": []
+    },
+    {
+      "condition_id": "PERT_A",
+      "kind": "SINGLE",
+      "components": [
+        "PERT_A"
+      ]
+    },
+    {
+      "condition_id": "PERT_B",
+      "kind": "SINGLE",
+      "components": [
+        "PERT_B"
+      ]
+    },
+    {
+      "condition_id": "PERT_A+PERT_B",
+      "kind": "COMBINATION",
+      "components": [
+        "PERT_A",
+        "PERT_B"
+      ]
+    }
+  ],
+  "split_definition": {
+    "train_condition_ids": [
+      "CTRL",
+      "PERT_A",
+      "PERT_B"
+    ],
+    "eval_condition_ids": [
+      "CTRL",
+      "PERT_A",
+      "PERT_B",
+      "PERT_A+PERT_B"
+    ],
+    "targets": [
+      {
+        "context_id": "CTX_A",
+        "condition_id": "CTRL",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_A",
+        "condition_id": "PERT_A",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_A",
+        "condition_id": "PERT_B",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_A",
+        "condition_id": "PERT_A+PERT_B",
+        "split": "OOD_ADDITIVE"
+      },
+      {
+        "context_id": "CTX_B",
+        "condition_id": "CTRL",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_B",
+        "condition_id": "PERT_A",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_B",
+        "condition_id": "PERT_B",
+        "split": "EVAL"
+      },
+      {
+        "context_id": "CTX_B",
+        "condition_id": "PERT_A+PERT_B",
+        "split": "OOD_ADDITIVE"
+      }
+    ]
+  },
+  "thresholds": {
+    "tau_pred": 0.25,
+    "blr_epsilon": 1e-12,
+    "ood_min_genes": 5,
+    "exact_oracle_rmse_max": 1e-10,
+    "exact_oracle_f1": 1.0,
+    "exact_oracle_fpr": 0.0,
+    "near_oracle_f1_min": 0.95,
+    "background_fpr_max": 0.05,
+    "ood_pearson_r_min": 0.9,
+    "baseline_only_r2_min": 0.9,
+    "baseline_only_f1_max": 0.05
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "schema_version": "perturbationsplit.report/v1",
+  "run_id": "demo-background",
+  "seed": 20261129,
+  "model_label": "baseline-only-example",
+  "input_sha256": "f489470e3c82ee7ce3d0798edc0aeef810fadbfc4ee15a9bfc9e2c1bbb26217a",
+  "status": "OK",
+  "thresholds": {
+    "tau_pred": 0.25,
+    "blr_epsilon": 1e-12,
+    "ood_min_genes": 5,
+    "exact_oracle_rmse_max": 1e-10,
+    "exact_oracle_f1": 1.0,
+    "exact_oracle_fpr": 0.0,
+    "near_oracle_f1_min": 0.95,
+    "background_fpr_max": 0.05,
+    "ood_pearson_r_min": 0.9,
+    "baseline_only_r2_min": 0.9,
+    "baseline_only_f1_max": 0.05
+  },
+  "split_summary": {
+    "n_targets": 8,
+    "n_train_conditions": 3,
+    "n_eval_targets": 6,
+    "n_ood_additive": 2,
+    "n_ood_interaction": 0
+  },
+  "metrics_by_context_condition": [
+    {
+      "context_id": "CTX_A",
+      "condition_id": "PERT_A",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.584,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.964,
+          "status": "OK"
+        }
+      }
+    },
+    {
+      "context_id": "CTX_A",
+      "condition_id": "PERT_B",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.639,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.961,
+          "status": "OK"
+        }
+      }
+    },
+    {
+      "context_id": "CTX_A",
+      "condition_id": "PERT_A+PERT_B",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.713,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.958,
+          "status": "OK"
+        },
+        "ood_pearson_r": {
+          "value": null,
+          "status": "UNDEFINED"
+        }
+      }
+    },
+    {
+      "context_id": "CTX_B",
+      "condition_id": "PERT_A",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.604,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.963,
+          "status": "OK"
+        }
+      }
+    },
+    {
+      "context_id": "CTX_B",
+      "condition_id": "PERT_B",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.659,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.96,
+          "status": "OK"
+        }
+      }
+    },
+    {
+      "context_id": "CTX_B",
+      "condition_id": "PERT_A+PERT_B",
+      "status": "OK",
+      "metrics": {
+        "signal_precision": {
+          "value": null,
+          "status": "UNDEFINED"
+        },
+        "signal_recall": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "signal_f1": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_fpr": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "background_leakage_ratio": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "delta_rmse": {
+          "value": 0.733,
+          "status": "OK"
+        },
+        "sign_accuracy": {
+          "value": 0.0,
+          "status": "OK"
+        },
+        "raw_expression_r2": {
+          "value": 0.957,
+          "status": "OK"
+        },
+        "ood_pearson_r": {
+          "value": null,
+          "status": "UNDEFINED"
+        }
+      }
+    }
+  ],
+  "aggregate_metrics": {
+    "raw_expression_r2": {
+      "value": 0.964,
+      "status": "OK"
+    },
+    "signal_precision": {
+      "value": null,
+      "status": "UNDEFINED"
+    },
+    "signal_recall": {
+      "value": 0.0,
+      "status": "OK"
+    },
+    "signal_f1": {
+      "value": 0.0,
+      "status": "OK"
+    },
+    "background_fpr": {
+      "value": 0.0,
+      "status": "OK"
+    },
+    "background_leakage_ratio": {
+      "value": 0.0,
+      "status": "OK"
+    },
+    "delta_rmse": {
+      "value": 0.612,
+      "status": "OK"
+    },
+    "sign_accuracy": {
+      "value": 0.0,
+      "status": "OK"
+    },
+    "ood_additive_pearson_r": {
+      "value": null,
+      "status": "UNDEFINED"
+    }
+  },
+  "failure_flags": [
+    "BACKGROUND_DOMINATED",
+    "PERTURBATION_SIGNAL_MISSED"
+  ],
+  "warnings": [
+    "Baseline-only pattern: raw expression fit is high while perturbation signal recovery is zero (BOOK section 8 counterexample)."
+  ],
+  "limitations": [
+    "Synthetic-data-only audit: results do not establish real biological validity (BOOK 13).",
+    "Golden fixture values are illustrative contract examples, not measured model results."
+  ]
+}
